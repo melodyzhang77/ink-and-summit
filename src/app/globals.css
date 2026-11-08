@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Ink & Summit Methods — design system
+   Brand colors: deep green #1B360E and warm cream #F2ECD9
+   (PRD listed "#EFDD7" for cream — that's a 5-char hex, so it was
+   normalized to a valid warm cream; see CONTENT-REVIEW.md.)
+   ============================================================ */
+
+@theme {
+  --color-ink: #1b360e; /* deep green */
+  --color-ink-deep: #0f2207;
+  --color-cream: #f2ecd9; /* warm cream */
+  --color-night: #0a1405;
+  --color-moss: #56743e;
+  --color-sage: #9ab27d;
+  --color-fern: #3f6a30;
+  --color-gold: #e0b04a;
+  --color-bark: #6f5238; /* trunk / stems / soil */
+  --color-bark-deep: #4e3a28;
+}
+
+/* Day / night semantic tokens. `.night` is toggled on <html> by useDayNight. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fg: #1b360e;
+  --fg-muted: #4f7437;
+  --card: #f2ecd9;
+  --card-2: #fbf6e8;
+  --line: rgba(27, 54, 14, 0.16);
+  --sky-top: #fbf4e0;
+  --sky-bottom: #f0e0b6;
+  --ground-far: #9cb478;
+  --ground-mid: #6f9349;
+  --ground-near: #4a6b38;
+  --water: #93bed0;
+  --celestial: #e6b34e;
+  --halo: rgba(242, 236, 217, 0.24);
+  --shadow: rgba(27, 54, 14, 0.25);
 }
 
+.night {
+  --fg: #f2ecd9;
+  --fg-muted: #a9b79b;
+  --card: #13230c;
+  --card-2: #1b3311;
+  --line: rgba(242, 236, 217, 0.14);
+  --sky-top: #070f04;
+  --sky-bottom: #0d1a08;
+  --ground-far: #102210;
+  --ground-mid: #0a1809;
+  --ground-near: #061003;
+  --water: #1e3a4a;
+  --celestial: #f2ecd9;
+  --halo: rgba(242, 236, 217, 0.14);
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* Expose semantic tokens as Tailwind color utilities (inline so they
+   resolve to the runtime var and react to the .night class). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-sky-top: var(--sky-top);
+  --color-sky-bottom: var(--sky-bottom);
+  --color-ground-far: var(--ground-far);
+  --color-ground-mid: var(--ground-mid);
+  --color-ground-near: var(--ground-near);
+  --color-water: var(--water);
+  --color-celestial: var(--celestial);
+  --font-sans: var(--font-inter), "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Songti SC", "SimSun", "Noto Serif SC",
+    ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--card);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+::selection {
+  background: var(--ink, #1b360e);
+  color: var(--cream, #f2ecd9);
+}
+
+/* Subtle scrollbars for the modal / drawer */
+.scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.scroll-soft::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+/* ---------------- animations ---------------- */
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-sway {
+  animation: sway 6s ease-in-out infinite;
+}
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+.animate-pop-in {
+  animation: pop-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-slide-up {
+  animation: slide-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes trail-flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+.animate-trail {
+  animation: trail-flow 6s linear infinite;
+}
+
+/* Interactive map nodes */
+.map-node {
+  cursor: pointer;
+  outline: none;
+}
+.map-node .map-node-glyph {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.map-node:hover .map-node-glyph,
+.map-node:focus-visible .map-node-glyph {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 7px var(--celestial));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
