@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import Link from "next/link";
 
 interface AboutPanelProps {
   onClose: () => void;
@@ -114,6 +115,16 @@ export function AboutPanel({ onClose }: AboutPanelProps) {
                   : "深描实验室致力于让社科视角惠及日常生活，提供轻松而不失专业的人文社科教育和在地文化体验，让参与者获取可转化、可应用的社科知识和分析工具。"}
               </p>
             </div>
+          </div>
+
+          {/* legal links */}
+          <div className="flex items-center gap-4 border-t border-line pt-4 text-xs text-fg-muted">
+            <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-fg">
+              {t.privacy}
+            </Link>
+            <Link href="/terms" className="underline underline-offset-2 transition-colors hover:text-fg">
+              {t.terms}
+            </Link>
           </div>
         </div>
       </aside>

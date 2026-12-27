@@ -12,6 +12,7 @@ import { Header } from "./Header";
 import { MethodModal } from "./MethodModal";
 import { CollectionDrawer } from "./CollectionDrawer";
 import { AboutPanel } from "./AboutPanel";
+import Link from "next/link";
 
 function parseStringArray(raw: string): string[] {
   try {
@@ -91,6 +92,16 @@ export function App() {
         <p className="rounded-full border border-line bg-card/70 px-4 py-2 text-center text-sm text-fg-muted backdrop-blur-md">
           {t.taglineHint}
         </p>
+      </div>
+
+      {/* legal footer */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 pb-1.5 flex justify-center gap-4">
+        <Link href="/privacy" className="pointer-events-auto text-[11px] text-fg-muted/50 underline underline-offset-2 transition-colors hover:text-fg-muted">
+          {t.privacy}
+        </Link>
+        <Link href="/terms" className="pointer-events-auto text-[11px] text-fg-muted/50 underline underline-offset-2 transition-colors hover:text-fg-muted">
+          {t.terms}
+        </Link>
       </div>
 
       {selected && (

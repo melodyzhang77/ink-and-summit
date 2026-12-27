@@ -33,6 +33,8 @@ export interface Dict {
   collaborator: string;
   aboutTitle: string;
   aboutBody: string;
+  privacy: string;
+  terms: string;
   shareText: (title: string) => string;
 }
 
@@ -71,6 +73,8 @@ export const ui: Record<Language, Dict> = {
     aboutTitle: "Ink & Summit Methods",
     aboutBody:
       "An interactive atlas of qualitative research methods, rendered as a landscape where every plant is a way of knowing. Built by a solo researcher for curious minds exploring creative humanities methods.",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
     shareText: (title) =>
       `I just discovered “${title}” on Ink & Summit Methods`,
   },
@@ -108,6 +112,8 @@ export const ui: Record<Language, Dict> = {
     aboutTitle: "辰圻在野 · 方法拓扑",
     aboutBody:
       "一座交互式的质性研究方法地图——每一株植物都是一种认识世界的方式。由一位独立研究者建造，献给探索创意人文方法的好奇心灵。",
+    privacy: "隐私政策",
+    terms: "用户协议",
     shareText: (title) =>
       `我在「辰圻在野 · 方法拓扑」发现了一个方法：“${title}”`,
   },
