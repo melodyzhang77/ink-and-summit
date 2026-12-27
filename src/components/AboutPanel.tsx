@@ -107,7 +107,7 @@ export function AboutPanel({ onClose }: AboutPanelProps) {
                 {t.collaborator}
               </p>
               <p className="mt-1 font-serif text-base font-semibold text-fg">
-                {isEn ? "Deep Description Lab" : "深描实验室"}
+                {isEn ? "Thick Describ-Lab" : "深描实验室"}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-fg-muted">
                 {isEn
